@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los Simpsons</title>
+    <link href="https://fonts.googleapis.com/css2?family=Wallpoet&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="shadow">
+        <div class="conteiner-logo">
+            <img src="i.jpg" alt="Logo Los Simpson">
+        </div>
+        <div>
+            <button id="btn-dark-mode">Dark mode</button>
+        </div>
+    </header>
+    <section class="main-conteiner">
+        <h1>Los Simpsons</h1>
+    </section>
+    <section id="personajes" class="person"></section>
+    <script>
+        let todosLosPersonajes = [];
+
+        function renderLoader() {
+            const contenedor = document.getElementById('personajes');
+            const loader = document.createElement('div');
+            loader.setAttribute('id', 'loader');
+            loader.appendChild(document.createTextNode('Cargando...'));
+            contenedor.appendChild(loader);
+        }
+
+        function hiddenLoader() {
+            const loader = document.getElementById('loader');
+            if (loader) {
+                loader.remove();
+            }
+        }
+
+        async function obtener_personajes(page = 1) {
+            const url = `https://apisimpsons.fly.dev/api/personajes?limit=20&page=${page}`;
+            renderLoader();
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                const personajes = data.docs;
+                const contenedor = document.getElementById('personajes');
+                personajes.forEach((element) => {
+                    const contenedor_personaje = document.createElement('div');
+                    const imagen = document.createElement('img');
+                    imagen.src = element.Imagen;
+                    imagen.alt = element.Nombre;
+                    const nombre = document.createElement('p');
+                    nombre.textContent = element.Nombre;
+                    contenedor_personaje.appendChild(imagen);
+                    contenedor_personaje.appendChild(nombre);
+                    contenedor.appendChild(contenedor_personaje);
+                    todosLosPersonajes.push({ elemento: contenedor_personaje, nombre: element.Nombre.toLowerCase() });
+                });
+            } catch (err) {
+                console.log('Error al obtener personajes:', err);
+                alert('Error al cargar personajes');
+            }
+            hiddenLoader();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedMode = localStorage.getItem('darkMode');
+            if (savedMode === 'true') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('btn-dark-mode').innerText = "Light mode";
+            }
+            obtener_personajes();
+        });
+
+        const darkModeButton = document.getElementById('btn-dark-mode');
+        darkModeButton.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            darkModeButton.innerText = isDarkMode ? "Light mode" : "Dark mode";
+            localStorage.setItem('darkMode', isDarkMode);
+        });
+    </script>
+</body>
+</html>

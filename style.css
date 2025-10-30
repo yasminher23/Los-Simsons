@@ -1,0 +1,213 @@
+/* ===== Configuración base ===== */
+body {
+    font-family: cursive, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #FFE4B5 0%, #FFC0CB 50%, #E6E6FA 100%);
+    color: #2E2E2E;
+}
+
+/* ===== Header y logo ===== */
+header {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+}
+
+.conteiner-logo {
+    border: 3px solid #FFD700;
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+    transition: all 0.4s ease;
+    display: inline-block;
+    padding: 0;
+    background: transparent;
+}
+
+.conteiner-logo:hover {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.6);
+}
+
+.conteiner-logo img {
+    width: 150px;
+    display: block;
+    object-fit: contain;
+    transition: transform 0.4s;
+}
+
+.conteiner-logo:hover img {
+    transform: scale(1.05);
+}
+
+/* ===== Botón dark mode ===== */
+#btn-dark-mode {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #FF8C00, #FFD700);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    font-family: cursive;
+}
+
+#btn-dark-mode:hover {
+    background: linear-gradient(90deg, #FFD700, #FF8C00);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 140, 0, 0.4);
+}
+
+/* ===== Contenedor principal ===== */
+.main-conteiner {
+    background: linear-gradient(135deg, #FFD700 0%, #FF69B4 100%);
+    padding: 30px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    animation: gradientShift 8s infinite alternate;
+}
+
+@keyframes gradientShift {
+    0% { background: linear-gradient(135deg, #FFD700 0%, #FF69B4 100%); }
+    50% { background: linear-gradient(135deg, #FF69B4 0%, #9370DB 100%); }
+    100% { background: linear-gradient(135deg, #9370DB 0%, #FFD700 100%); }
+}
+
+.main-conteiner h1 {
+    margin: 10px 0 15px 0;
+    font-family: 'Wallpoet', cursive;
+    color: #1a237e;
+    text-shadow:
+        3px 3px 0 rgba(255, 255, 255, 0.7),
+        -3px -3px 0 rgba(255, 255, 255, 0.7),
+        3px -3px 0 rgba(255, 255, 255, 0.7),
+        -3px 3px 0 rgba(255, 255, 255, 0.7);
+    font-size: 5rem;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* ===== Personajes ===== */
+.person {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.person div {
+    width: 250px;
+    height: 280px;
+    padding: 10px;
+    border: 3px solid #FFD700;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform: perspective(500px) rotateY(0deg);
+}
+
+.person div:hover {
+    transform: perspective(500px) rotateY(5deg) scale(1.03);
+    box-shadow: 0 12px 25px rgba(255, 215, 0, 0.4);
+    border-color: #FF69B4;
+}
+
+.person img {
+    max-width: 90%;
+    max-height: 200px;
+    object-fit: contain;
+    transition: transform 0.5s;
+}
+
+.person div:hover img {
+    transform: scale(1.05);
+}
+
+.person div p {
+    text-align: center;
+    margin: 10px 0;
+    font-weight: bold;
+    color: #FF8C00;
+    font-family:  cursive;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Loader ===== */
+#loader {
+    text-align: center;
+    padding: 30px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #FF69B4;
+    width: 100%;
+}
+
+/* ===== Dark Mode ===== */
+.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+.dark-mode header {
+    background-color: #1e1e1e;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode .conteiner-logo {
+    border-color: #FF69B4;
+}
+
+.dark-mode .main-conteiner {
+    background: linear-gradient(135deg, #9370DB 0%, #FF69B4 100%);
+    animation: darkGradientShift 8s infinite alternate;
+}
+
+@keyframes darkGradientShift {
+    0% { background: linear-gradient(135deg, #9370DB 0%, #FF69B4 100%); }
+    50% { background: linear-gradient(135deg, #FF69B4 0%, #00BFFF 100%); }
+    100% { background: linear-gradient(135deg, #00BFFF 0%, #9370DB 100%); }
+}
+
+.dark-mode .main-conteiner h1 {
+    color: #FFD700;
+    text-shadow:
+        2px 2px 0 rgba(0, 0, 0, 0.3),
+        -2px -2px 0 rgba(0, 0, 0, 0.3),
+        2px -2px 0 rgba(0, 0, 0, 0.3),
+        -2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode .person div {
+    border-color: #00BFFF;
+    background-color: rgba(40, 40, 40, 0.9);
+    box-shadow: 0 8px 25px rgba(0, 191, 255, 0.2);
+}
+
+.dark-mode .person div p {
+    color: #00BFFF;
+}
+
+.dark-mode #btn-dark-mode {
+    background: linear-gradient(90deg, #00BFFF, #9370DB);
+}
+
+.dark-mode #btn-dark-mode:hover {
+    background: linear-gradient(90deg, #9370DB, #00BFFF);
+}
